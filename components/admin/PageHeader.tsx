@@ -15,16 +15,18 @@ export function PageHeader({
   actionLabel = "Add New",
 }: PageHeaderProps) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-      <div>
-        <h1 className="font-display text-2xl">{title}</h1>
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="font-display text-xl sm:text-2xl">{title}</h1>
         {description ? (
           <p className="mt-1 text-sm text-muted">{description}</p>
         ) : null}
       </div>
       {actionHref ? (
-        <Link href={actionHref}>
-          <Button type="button">{actionLabel}</Button>
+        <Link href={actionHref} className="w-full shrink-0 sm:w-auto">
+          <Button type="button" className="w-full sm:w-auto">
+            {actionLabel}
+          </Button>
         </Link>
       ) : null}
     </div>

@@ -17,9 +17,9 @@ function formatDate(date: string) {
 
 function DetailRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-4 text-sm">
+    <div className="flex flex-col gap-1 text-sm sm:flex-row sm:justify-between sm:gap-4">
       <span className="text-muted shrink-0">{label}</span>
-      <span className="text-right">{value}</span>
+      <span className="sm:text-right">{value}</span>
     </div>
   );
 }
@@ -86,24 +86,24 @@ function OrderDetailPanel({
         onClick={onClose}
       />
 
-      <aside className="relative flex h-full w-full max-w-lg flex-col border-l border-white/10 bg-surface shadow-xl">
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-          <div>
+      <aside className="relative flex h-full w-full max-w-lg flex-col border-l border-white/10 bg-surface shadow-xl sm:max-w-md md:max-w-lg">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6">
+          <div className="min-w-0 pr-2">
             <h2 className="font-display text-lg text-gold">Order Details</h2>
             {order?.order_number ? (
-              <p className="mt-0.5 font-mono text-xs text-muted">{order.order_number}</p>
+              <p className="mt-0.5 truncate font-mono text-xs text-muted">{order.order_number}</p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-sm p-2 text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+            className="shrink-0 rounded-sm p-2 text-muted transition-colors hover:bg-white/5 hover:text-foreground"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {loading ? (
             <div className="flex items-center justify-center py-16 text-muted">
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -146,11 +146,11 @@ function OrderDetailPanel({
                     {items.map((item) => (
                       <div key={item.id} className="border-b border-white/5 pb-3 last:border-0 last:pb-0">
                         <p className="text-sm font-medium">{item.product_name}</p>
-                        <div className="mt-1 flex justify-between text-xs text-muted">
+                        <div className="mt-1 flex justify-between gap-2 text-xs text-muted">
                           <span>
                             {formatPrice(item.unit_price)} × {item.quantity}
                           </span>
-                          <span className="text-foreground">{formatPrice(item.line_total)}</span>
+                          <span className="shrink-0 text-foreground">{formatPrice(item.line_total)}</span>
                         </div>
                       </div>
                     ))}
@@ -176,13 +176,76 @@ function OrderDetailPanel({
   );
 }
 
+function OrderStatusForm({ order }: { order: OrderListItem }) {
+  return (
+    <form action={updateOrderStatus} className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
+      <input type="hidden" name="orderId" value={order.id} />
+      <select
+        name="status"
+        defaultValue={order.status}
+        className="w-full rounded-sm border border-white/10 bg-background px-2 py-1.5 text-xs sm:w-auto"
+      >
+        {STATUSES.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+      <button
+        type="submit"
+        className="rounded-sm bg-gold/20 px-3 py-1.5 text-xs text-gold hover:bg-gold/30"
+      >
+        Update
+      </button>
+    </form>
+  );
+}
+
 export function OrdersTable({ orders }: { orders: OrderListItem[] }) {
   const [viewOrderId, setViewOrderId] = useState<string | null>(null);
 
+  if (orders.length === 0) {
+    return (
+      <div className="rounded-sm border-gold-hairline bg-surface py-12 text-center text-muted">
+        No orders found.
+      </div>
+    );
+  }
+
   return (
     <>
-      <div className="overflow-x-auto rounded-sm border-gold-hairline bg-surface">
-        <table className="w-full text-sm">
+      {/* Mobile cards */}
+      <div className="space-y-3 md:hidden">
+        {orders.map((order) => (
+          <div key={order.id} className="rounded-sm border-gold-hairline bg-surface p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate font-mono text-xs text-gold">{order.order_number}</p>
+                <p className="mt-1 font-medium">{order.customer_name}</p>
+                <p className="mt-1 text-sm text-muted capitalize">{order.status}</p>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="font-medium">{formatPrice(order.total)}</p>
+                <button
+                  type="button"
+                  onClick={() => setViewOrderId(order.id)}
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-gold"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  View
+                </button>
+              </div>
+            </div>
+            <div className="mt-4 border-t border-white/10 pt-4">
+              <OrderStatusForm order={order} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto rounded-sm border-gold-hairline bg-surface md:block">
+        <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-muted">
               <th className="px-4 py-3">Order</th>
@@ -209,35 +272,13 @@ export function OrdersTable({ orders }: { orders: OrderListItem[] }) {
                     >
                       <Eye className="h-4 w-4" />
                     </button>
-                    <form action={updateOrderStatus} className="flex gap-2">
-                      <input type="hidden" name="orderId" value={order.id} />
-                      <select
-                        name="status"
-                        defaultValue={order.status}
-                        className="rounded-sm border border-white/10 bg-background px-2 py-1 text-xs"
-                      >
-                        {STATUSES.map((s) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="submit"
-                        className="rounded-sm bg-gold/20 px-2 py-1 text-xs text-gold hover:bg-gold/30"
-                      >
-                        Update
-                      </button>
-                    </form>
+                    <OrderStatusForm order={order} />
                   </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {orders.length === 0 ? (
-          <p className="py-12 text-center text-muted">No orders found.</p>
-        ) : null}
       </div>
 
       {viewOrderId ? (

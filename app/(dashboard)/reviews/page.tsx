@@ -42,8 +42,8 @@ export default async function ReviewsPage() {
 
       <div className="space-y-4">
         {reviews.map((r) => (
-          <div key={r.id} className="rounded-sm border-gold-hairline bg-surface p-4">
-            <div className="flex items-start justify-between gap-4">
+          <div key={r.id} className="rounded-sm border-gold-hairline bg-surface p-4 sm:p-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="text-gold text-sm">{"★".repeat(r.rating)}</p>
@@ -63,7 +63,7 @@ export default async function ReviewsPage() {
                 {r.comment ? <p className="mt-3 text-sm text-muted">{r.comment}</p> : null}
                 <p className="mt-2 text-xs text-muted">— {r.customer_name}</p>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-2">
+              <div className="flex shrink-0 flex-row items-center gap-4 sm:flex-col sm:items-end">
                 {!r.is_approved ? (
                   <form action={toggleReviewApproval.bind(null, r.id, true)}>
                     <button type="submit" className="text-xs text-green-400 hover:underline">

@@ -34,10 +34,10 @@ export default async function OrdersPage({
     <div>
       <PageHeader title="Orders" description="View and manage customer orders." />
 
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         <Link
           href="/orders"
-          className={`rounded-sm border px-3 py-1 text-sm ${!status ? "border-gold text-gold" : "border-white/10 text-muted"}`}
+          className={`shrink-0 rounded-sm border px-3 py-1 text-sm ${!status ? "border-gold text-gold" : "border-white/10 text-muted"}`}
         >
           All
         </Link>
@@ -45,7 +45,7 @@ export default async function OrdersPage({
           <Link
             key={s}
             href={`/orders?status=${s}`}
-            className={`rounded-sm border px-3 py-1 text-sm capitalize ${status === s ? "border-gold text-gold" : "border-white/10 text-muted"}`}
+            className={`shrink-0 rounded-sm border px-3 py-1 text-sm capitalize ${status === s ? "border-gold text-gold" : "border-white/10 text-muted"}`}
           >
             {s}
           </Link>

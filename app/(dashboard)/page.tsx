@@ -52,15 +52,15 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl mb-2">Dashboard</h1>
-      <p className="text-sm text-muted mb-8">
+      <h1 className="font-display text-xl sm:text-2xl mb-2">Dashboard</h1>
+      <p className="text-sm text-muted mb-6 sm:mb-8">
         Managing {adminConfig.storefrontName}
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-sm border-gold-hairline bg-surface p-6">
+          <div key={card.label} className="rounded-sm border-gold-hairline bg-surface p-4 sm:p-6">
             <p className="text-sm text-muted">{card.label}</p>
-            <p className="mt-2 text-2xl font-medium text-gold">{card.value}</p>
+            <p className="mt-2 text-xl font-medium text-gold sm:text-2xl">{card.value}</p>
           </div>
         ))}
       </div>

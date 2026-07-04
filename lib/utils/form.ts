@@ -74,7 +74,7 @@ export function parseProductForm(formData: FormData) {
 
   return {
     name,
-    slug: slugInput || slugify(name),
+    slug: slugify(slugInput || name),
     description: optionalString(formData.get("description")),
     price: parseNumber(formData.get("price"), "Price"),
     compare_at_price: parseOptionalNumber(formData.get("compare_at_price")),

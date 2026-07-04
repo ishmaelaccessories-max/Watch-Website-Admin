@@ -13,7 +13,7 @@ interface ReviewFormProps {
 
 export function ReviewForm({ action, products }: ReviewFormProps) {
   return (
-    <form action={action} className="max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-6">
+    <form action={action} className="w-full max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-4 sm:p-6">
       <div className="space-y-1.5">
         <label htmlFor="productId" className="block text-sm text-muted">
           Product
@@ -66,7 +66,7 @@ export function ReviewForm({ action, products }: ReviewFormProps) {
         Publish immediately on storefront
       </label>
 
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <Button type="submit">Create Review</Button>
         <Link
           href="/reviews"

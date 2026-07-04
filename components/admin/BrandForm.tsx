@@ -17,7 +17,7 @@ export function BrandForm({
   submitLabel = brand ? "Save Changes" : "Create Brand",
 }: BrandFormProps) {
   return (
-    <form action={action} className="max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-6">
+    <form action={action} className="w-full max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-4 sm:p-6">
       <Input label="Name" name="name" defaultValue={brand?.name ?? ""} required />
       <Input
         label="Slug"
@@ -36,7 +36,7 @@ export function BrandForm({
         folder="watch-admin/brands"
         defaultUrl={brand?.logo_url}
       />
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <Button type="submit">{submitLabel}</Button>
         <Link
           href="/brands"

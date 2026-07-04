@@ -25,7 +25,7 @@ export function ProductForm({
   submitLabel = product ? "Save Changes" : "Create Product",
 }: ProductFormProps) {
   return (
-    <form action={action} className="max-w-3xl space-y-6 rounded-sm border-gold-hairline bg-surface p-6">
+    <form action={action} className="w-full max-w-3xl space-y-6 rounded-sm border-gold-hairline bg-surface p-4 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Name" name="name" defaultValue={product?.name ?? ""} required />
         <Input
@@ -142,7 +142,7 @@ export function ProductForm({
         </label>
       </div>
 
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <Button type="submit">{submitLabel}</Button>
         <Link
           href="/products"

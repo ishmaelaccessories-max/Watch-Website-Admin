@@ -17,7 +17,7 @@ export function CategoryForm({
   submitLabel = category ? "Save Changes" : "Create Category",
 }: CategoryFormProps) {
   return (
-    <form action={action} className="max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-6">
+    <form action={action} className="w-full max-w-xl space-y-4 rounded-sm border-gold-hairline bg-surface p-4 sm:p-6">
       <Input label="Name" name="name" defaultValue={category?.name ?? ""} required />
       <Input
         label="Slug"
@@ -42,7 +42,7 @@ export function CategoryForm({
         type="number"
         defaultValue={category?.position ?? 0}
       />
-      <div className="flex gap-3 pt-2">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <Button type="submit">{submitLabel}</Button>
         <Link
           href="/categories"
