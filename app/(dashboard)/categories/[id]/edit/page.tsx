@@ -5,20 +5,24 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { updateCategory } from "@/lib/actions/categories";
 import type { Category } from "@/types/database";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditCategoryPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  let category: Category | null = null;
+  const supabase = createAdminClient();
 
-  try {
-    const supabase = createAdminClient();
-    const { data } = await supabase.from("categories").select("*").eq("id", id).single();
-    category = data as Category | null;
-  } catch {
-    // not configured
+  const { data: category, error } = await supabase
+    .from("categories")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to load category: ${error.message}`);
   }
 
   if (!category) notFound();
@@ -27,8 +31,8 @@ export default async function EditCategoryPage({
 
   return (
     <div>
-      <PageHeader title="Edit Category" description={`Editing ${category.name}`} />
-      <CategoryForm action={updateAction} category={category} />
+      <PageHeader title="Edit Category" description={`Editing ${(category as Category).name}`} />
+      <CategoryForm action={updateAction} category={category as Category} />
     </div>
   );
 }

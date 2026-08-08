@@ -1,11 +1,35 @@
 "use client";
 
+import { useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils/cn";
 
 interface DeleteButtonProps {
   action: () => Promise<void>;
   label?: string;
   className?: string;
+}
+
+function DeleteSubmit({
+  label,
+  className,
+}: {
+  label: string;
+  className?: string;
+}) {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className={cn(
+        "cursor-pointer text-xs text-red-400 hover:underline disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
+    >
+      {pending ? "Deleting..." : label}
+    </button>
+  );
 }
 
 export function DeleteButton({
@@ -22,12 +46,7 @@ export function DeleteButton({
         }
       }}
     >
-      <button
-        type="submit"
-        className={cn("text-xs text-red-400 hover:underline", className)}
-      >
-        {label}
-      </button>
+      <DeleteSubmit label={label} className={className} />
     </form>
   );
 }

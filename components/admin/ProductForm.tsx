@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
-import { Button } from "@/components/ui/Button";
-import { ImageUpload } from "@/components/admin/ImageUpload";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { ProductImagesUpload } from "@/components/admin/ProductImagesUpload";
 import type { Brand, Category, Product } from "@/types/database";
 
@@ -113,40 +112,40 @@ export function ProductForm({
         <Input label="Dial Color" name="dial_color" defaultValue={product?.dial_color ?? ""} />
         <Input label="Water Resistance" name="water_resistance" defaultValue={product?.water_resistance ?? ""} />
         <Input
-          label="Warranty (months)"
-          name="warranty_months"
+          label="Warranty (days)"
+          name="warranty_days"
           type="number"
           min="0"
-          defaultValue={product?.warranty_months ?? ""}
+          defaultValue={product?.warranty_days ?? ""}
         />
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex cursor-pointer items-center gap-2 text-sm">
           <input
             type="checkbox"
             name="is_active"
             defaultChecked={product?.is_active ?? true}
-            className="rounded border-white/20"
+            className="cursor-pointer rounded border-white/20"
           />
           Active
         </label>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex cursor-pointer items-center gap-2 text-sm">
           <input
             type="checkbox"
             name="is_featured"
             defaultChecked={product?.is_featured ?? false}
-            className="rounded border-white/20"
+            className="cursor-pointer rounded border-white/20"
           />
           Featured
         </label>
       </div>
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-        <Button type="submit">{submitLabel}</Button>
+        <SubmitButton>{submitLabel}</SubmitButton>
         <Link
           href="/products"
-          className="inline-flex items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
+          className="inline-flex cursor-pointer items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
         >
           Cancel
         </Link>

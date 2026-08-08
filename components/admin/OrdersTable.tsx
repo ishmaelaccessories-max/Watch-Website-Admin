@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { X, Eye, Loader2 } from "lucide-react";
 import { getOrderDetails, updateOrderStatus } from "@/lib/actions/admin";
 import { formatPrice } from "@/lib/utils/format";
+import { ActionSubmit } from "@/components/ui/ActionSubmit";
 import type { OrderListItem, OrderWithItems } from "@/types/database";
 
 const STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"] as const;
@@ -183,7 +184,7 @@ function OrderStatusForm({ order }: { order: OrderListItem }) {
       <select
         name="status"
         defaultValue={order.status}
-        className="w-full rounded-sm border border-white/10 bg-background px-2 py-1.5 text-xs sm:w-auto"
+        className="w-full cursor-pointer rounded-sm border border-white/10 bg-background px-2 py-1.5 text-xs sm:w-auto"
       >
         {STATUSES.map((s) => (
           <option key={s} value={s}>
@@ -191,12 +192,12 @@ function OrderStatusForm({ order }: { order: OrderListItem }) {
           </option>
         ))}
       </select>
-      <button
-        type="submit"
+      <ActionSubmit
+        pendingLabel="Updating..."
         className="rounded-sm bg-gold/20 px-3 py-1.5 text-xs text-gold hover:bg-gold/30"
       >
         Update
-      </button>
+      </ActionSubmit>
     </form>
   );
 }
@@ -229,7 +230,7 @@ export function OrdersTable({ orders }: { orders: OrderListItem[] }) {
                 <button
                   type="button"
                   onClick={() => setViewOrderId(order.id)}
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-gold"
+                  className="mt-2 inline-flex cursor-pointer items-center gap-1 text-xs text-gold"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   View
@@ -267,7 +268,7 @@ export function OrdersTable({ orders }: { orders: OrderListItem[] }) {
                     <button
                       type="button"
                       onClick={() => setViewOrderId(order.id)}
-                      className="rounded-sm p-2 text-muted transition-colors hover:bg-white/5 hover:text-gold"
+                      className="cursor-pointer rounded-sm p-2 text-muted transition-colors hover:bg-white/5 hover:text-gold"
                       title="View order details"
                     >
                       <Eye className="h-4 w-4" />

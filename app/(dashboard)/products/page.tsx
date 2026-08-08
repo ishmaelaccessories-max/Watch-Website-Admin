@@ -4,6 +4,7 @@ import { adminConfig } from "@/lib/config";
 import { formatPrice } from "@/lib/utils/format";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { ActionSubmit } from "@/components/ui/ActionSubmit";
 import { deleteProduct, toggleProductField } from "@/lib/actions/products";
 import type { ProductWithRelations } from "@/types/database";
 
@@ -67,16 +68,22 @@ export default async function ProductsPage() {
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3 text-xs">
                   <form action={toggleProductField.bind(null, p.id, "is_active", !p.is_active)}>
-                    <button type="submit" className={p.is_active ? "text-green-400" : "text-muted"}>
+                    <ActionSubmit
+                      pendingLabel="..."
+                      className={p.is_active ? "text-green-400" : "text-muted"}
+                    >
                       Active: {p.is_active ? "Yes" : "No"}
-                    </button>
+                    </ActionSubmit>
                   </form>
                   <form action={toggleProductField.bind(null, p.id, "is_featured", !p.is_featured)}>
-                    <button type="submit" className={p.is_featured ? "text-gold" : "text-muted"}>
+                    <ActionSubmit
+                      pendingLabel="..."
+                      className={p.is_featured ? "text-gold" : "text-muted"}
+                    >
                       Featured: {p.is_featured ? "Yes" : "No"}
-                    </button>
+                    </ActionSubmit>
                   </form>
-                  <Link href={`/products/${p.id}/edit`} className="text-gold hover:underline">
+                  <Link href={`/products/${p.id}/edit`} className="cursor-pointer text-gold hover:underline">
                     Edit
                   </Link>
                   <DeleteButton action={deleteProduct.bind(null, p.id)} />
@@ -118,21 +125,27 @@ export default async function ProductsPage() {
                     <td className="px-4 py-3">{p.stock_quantity}</td>
                     <td className="px-4 py-3">
                       <form action={toggleProductField.bind(null, p.id, "is_active", !p.is_active)}>
-                        <button type="submit" className={p.is_active ? "text-green-400" : "text-muted"}>
+                        <ActionSubmit
+                          pendingLabel="..."
+                          className={p.is_active ? "text-green-400" : "text-muted"}
+                        >
                           {p.is_active ? "Yes" : "No"}
-                        </button>
+                        </ActionSubmit>
                       </form>
                     </td>
                     <td className="hidden px-4 py-3 sm:table-cell">
                       <form action={toggleProductField.bind(null, p.id, "is_featured", !p.is_featured)}>
-                        <button type="submit" className={p.is_featured ? "text-gold" : "text-muted"}>
+                        <ActionSubmit
+                          pendingLabel="..."
+                          className={p.is_featured ? "text-gold" : "text-muted"}
+                        >
                           {p.is_featured ? "Yes" : "No"}
-                        </button>
+                        </ActionSubmit>
                       </form>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-4">
-                        <Link href={`/products/${p.id}/edit`} className="text-xs text-gold hover:underline">
+                        <Link href={`/products/${p.id}/edit`} className="cursor-pointer text-xs text-gold hover:underline">
                           Edit
                         </Link>
                         <DeleteButton action={deleteProduct.bind(null, p.id)} />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { ActionSubmit } from "@/components/ui/ActionSubmit";
 import { toggleReviewApproval, deleteReview } from "@/lib/actions/reviews";
 import type { Review } from "@/types/database";
 
@@ -66,15 +67,21 @@ export default async function ReviewsPage() {
               <div className="flex shrink-0 flex-row items-center gap-4 sm:flex-col sm:items-end">
                 {!r.is_approved ? (
                   <form action={toggleReviewApproval.bind(null, r.id, true)}>
-                    <button type="submit" className="text-xs text-green-400 hover:underline">
+                    <ActionSubmit
+                      pendingLabel="Approving..."
+                      className="text-xs text-green-400 hover:underline"
+                    >
                       Approve
-                    </button>
+                    </ActionSubmit>
                   </form>
                 ) : (
                   <form action={toggleReviewApproval.bind(null, r.id, false)}>
-                    <button type="submit" className="text-xs text-amber-400 hover:underline">
+                    <ActionSubmit
+                      pendingLabel="Updating..."
+                      className="text-xs text-amber-400 hover:underline"
+                    >
                       Unpublish
-                    </button>
+                    </ActionSubmit>
                   </form>
                 )}
                 <DeleteButton action={deleteReview.bind(null, r.id)} />

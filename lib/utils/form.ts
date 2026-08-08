@@ -91,7 +91,7 @@ export function parseProductForm(formData: FormData) {
     strap_material: optionalString(formData.get("strap_material")),
     dial_color: optionalString(formData.get("dial_color")),
     water_resistance: optionalString(formData.get("water_resistance")),
-    warranty_months: parseOptionalInt(formData.get("warranty_months")),
+    warranty_days: parseOptionalInt(formData.get("warranty_days")),
   };
 }
 

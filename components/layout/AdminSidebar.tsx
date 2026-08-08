@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { adminConfig } from "@/lib/config";
 import { logoutAdmin } from "@/lib/actions/auth";
+import { ActionSubmit } from "@/components/ui/ActionSubmit";
 
 const links = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -97,13 +98,13 @@ export function AdminSidebar({ mobileOpen = false, onClose }: AdminSidebarProps)
           View Storefront
         </a>
         <form action={logoutAdmin}>
-          <button
-            type="submit"
+          <ActionSubmit
+            pendingLabel="Signing out..."
             className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-gold"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             Sign out
-          </button>
+          </ActionSubmit>
         </form>
       </div>
     </aside>

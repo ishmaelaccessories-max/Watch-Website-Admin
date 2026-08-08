@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import type { Category } from "@/types/database";
 
@@ -43,10 +43,10 @@ export function CategoryForm({
         defaultValue={category?.position ?? 0}
       />
       <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-        <Button type="submit">{submitLabel}</Button>
+        <SubmitButton>{submitLabel}</SubmitButton>
         <Link
           href="/categories"
-          className="inline-flex items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
+          className="inline-flex cursor-pointer items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
         >
           Cancel
         </Link>

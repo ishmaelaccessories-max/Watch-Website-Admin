@@ -84,7 +84,7 @@ export type Product = {
   strap_material: string | null;
   dial_color: string | null;
   water_resistance: string | null;
-  warranty_months: number | null;
+  warranty_days: number | null;
   is_featured: boolean;
   is_active: boolean;
   rating_avg: number;

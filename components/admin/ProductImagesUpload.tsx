@@ -65,7 +65,7 @@ export function ProductImagesUpload({ defaultUrls = [] }: ProductImagesUploadPro
               <button
                 type="button"
                 onClick={() => removeUrl(index)}
-                className="absolute -right-2 -top-2 rounded-full bg-red-500 px-2 py-0.5 text-xs text-white"
+                className="absolute -right-2 -top-2 cursor-pointer rounded-full bg-red-500 px-2 py-0.5 text-xs text-white"
               >
                 ×
               </button>

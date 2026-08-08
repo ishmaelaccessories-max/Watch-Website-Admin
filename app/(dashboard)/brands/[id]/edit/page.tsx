@@ -5,20 +5,24 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { updateBrand } from "@/lib/actions/brands";
 import type { Brand } from "@/types/database";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditBrandPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  let brand: Brand | null = null;
+  const supabase = createAdminClient();
 
-  try {
-    const supabase = createAdminClient();
-    const { data } = await supabase.from("brands").select("*").eq("id", id).single();
-    brand = data as Brand | null;
-  } catch {
-    // not configured
+  const { data: brand, error } = await supabase
+    .from("brands")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to load brand: ${error.message}`);
   }
 
   if (!brand) notFound();
@@ -27,8 +31,8 @@ export default async function EditBrandPage({
 
   return (
     <div>
-      <PageHeader title="Edit Brand" description={`Editing ${brand.name}`} />
-      <BrandForm action={updateAction} brand={brand} />
+      <PageHeader title="Edit Brand" description={`Editing ${(brand as Brand).name}`} />
+      <BrandForm action={updateAction} brand={brand as Brand} />
     </div>
   );
 }

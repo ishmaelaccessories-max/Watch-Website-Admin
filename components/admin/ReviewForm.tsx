@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import type { Product } from "@/types/database";
 
 interface ReviewFormProps {
@@ -22,7 +22,7 @@ export function ReviewForm({ action, products }: ReviewFormProps) {
           id="productId"
           name="productId"
           required
-          className="w-full rounded-sm border border-white/10 bg-surface px-4 py-2.5 text-sm focus:border-gold/50 focus:outline-none"
+          className="w-full cursor-pointer rounded-sm border border-white/10 bg-surface px-4 py-2.5 text-sm focus:border-gold/50 focus:outline-none"
         >
           <option value="">Select a product</option>
           {products.map((product) => (
@@ -43,7 +43,7 @@ export function ReviewForm({ action, products }: ReviewFormProps) {
           id="rating"
           name="rating"
           defaultValue="5"
-          className="w-full rounded-sm border border-white/10 bg-surface px-4 py-2.5 text-sm focus:border-gold/50 focus:outline-none"
+          className="w-full cursor-pointer rounded-sm border border-white/10 bg-surface px-4 py-2.5 text-sm focus:border-gold/50 focus:outline-none"
         >
           {[5, 4, 3, 2, 1].map((value) => (
             <option key={value} value={value}>
@@ -61,16 +61,16 @@ export function ReviewForm({ action, products }: ReviewFormProps) {
         required
       />
 
-      <label className="flex items-center gap-2 text-sm text-muted">
-        <input type="checkbox" name="isApproved" defaultChecked className="accent-gold" />
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
+        <input type="checkbox" name="isApproved" defaultChecked className="cursor-pointer accent-gold" />
         Publish immediately on storefront
       </label>
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-        <Button type="submit">Create Review</Button>
+        <SubmitButton>Create Review</SubmitButton>
         <Link
           href="/reviews"
-          className="inline-flex items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
+          className="inline-flex cursor-pointer items-center rounded-sm border border-white/10 px-5 py-2.5 text-sm text-muted hover:text-foreground"
         >
           Cancel
         </Link>

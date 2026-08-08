@@ -5,6 +5,8 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { updateProduct } from "@/lib/actions/products";
 import type { Brand, Category, Product, ProductImage } from "@/types/database";
 
+export const dynamic = "force-dynamic";
+
 async function getFormOptions() {
   const supabase = createAdminClient();
   const [{ data: brands }, { data: categories }] = await Promise.all([
@@ -24,43 +26,45 @@ export default async function EditProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  let product: Product | null = null;
-  let imageUrls: string[] = [];
-  let brands: Pick<Brand, "id" | "name">[] = [];
-  let categories: Pick<Category, "id" | "name">[] = [];
 
-  try {
-    const supabase = createAdminClient();
-    const [{ data }, { data: images }, options] = await Promise.all([
-      supabase.from("products").select("*").eq("id", id).single(),
-      supabase
-        .from("product_images")
-        .select("url")
-        .eq("product_id", id)
-        .order("position"),
-      getFormOptions(),
-    ]);
-    product = data as Product | null;
-    imageUrls = ((images ?? []) as Pick<ProductImage, "url">[]).map((img) => img.url);
-    brands = options.brands;
-    categories = options.categories;
-  } catch {
-    // not configured
+  const supabase = createAdminClient();
+
+  const { data: product, error: productError } = await supabase
+    .from("products")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (productError) {
+    throw new Error(`Failed to load product: ${productError.message}`);
   }
 
-  if (!product) notFound();
+  if (!product) {
+    notFound();
+  }
 
+  const [{ data: images }, options] = await Promise.all([
+    supabase
+      .from("product_images")
+      .select("url")
+      .eq("product_id", id)
+      .order("position"),
+    getFormOptions(),
+  ]);
+
+  const imageUrls = ((images ?? []) as Pick<ProductImage, "url">[]).map((img) => img.url);
   const updateAction = updateProduct.bind(null, id);
+  const typedProduct = product as Product;
 
   return (
     <div>
-      <PageHeader title="Edit Product" description={`Editing ${product.name}`} />
+      <PageHeader title="Edit Product" description={`Editing ${typedProduct.name}`} />
       <ProductForm
         action={updateAction}
-        product={product}
+        product={typedProduct}
         imageUrls={imageUrls}
-        brands={brands}
-        categories={categories}
+        brands={options.brands}
+        categories={options.categories}
       />
     </div>
   );
