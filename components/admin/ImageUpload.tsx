@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { uploadImage } from "@/lib/actions/upload";
+import {
+  MAX_IMAGE_UPLOAD_BYTES,
+  MAX_IMAGE_UPLOAD_ERROR,
+  MAX_IMAGE_UPLOAD_LABEL,
+} from "@/lib/utils/upload-limits";
 import { cn } from "@/lib/utils/cn";
 
 interface ImageUploadProps {
@@ -20,16 +24,30 @@ export function ImageUpload({ name, label, folder, defaultUrl = "" }: ImageUploa
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setUploading(true);
     setError("");
+
+    if (file.size > MAX_IMAGE_UPLOAD_BYTES) {
+      setError(MAX_IMAGE_UPLOAD_ERROR);
+      e.target.value = "";
+      return;
+    }
+
+    setUploading(true);
 
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folder", folder);
 
     try {
-      const result = await uploadImage(formData);
-      setUrl(result.url);
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        throw new Error(data.error ?? "Upload failed.");
+      }
+      setUrl(data.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -78,6 +96,7 @@ export function ImageUpload({ name, label, folder, defaultUrl = "" }: ImageUploa
       </label>
 
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
+      <p className="text-xs text-muted">Max size: {MAX_IMAGE_UPLOAD_LABEL}</p>
     </div>
   );
 }

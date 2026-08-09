@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { uploadImage } from "@/lib/actions/upload";
+import {
+  MAX_IMAGE_UPLOAD_BYTES,
+  MAX_IMAGE_UPLOAD_ERROR,
+  MAX_IMAGE_UPLOAD_LABEL,
+} from "@/lib/utils/upload-limits";
 import { cn } from "@/lib/utils/cn";
 
 interface ProductImagesUploadProps {
@@ -17,16 +21,30 @@ export function ProductImagesUpload({ defaultUrls = [] }: ProductImagesUploadPro
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setUploading(true);
     setError("");
+
+    if (file.size > MAX_IMAGE_UPLOAD_BYTES) {
+      setError(MAX_IMAGE_UPLOAD_ERROR);
+      e.target.value = "";
+      return;
+    }
+
+    setUploading(true);
 
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folder", "watch-admin/products");
 
     try {
-      const result = await uploadImage(formData);
-      setUrls((prev) => [...prev, result.url]);
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        throw new Error(data.error ?? "Upload failed.");
+      }
+      setUrls((prev) => [...prev, data.url!]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -90,7 +108,9 @@ export function ProductImagesUpload({ defaultUrls = [] }: ProductImagesUploadPro
         />
       </label>
 
-      <p className="text-xs text-muted">First image is used as the primary product photo.</p>
+      <p className="text-xs text-muted">
+        First image is used as the primary product photo. Max size: {MAX_IMAGE_UPLOAD_LABEL}.
+      </p>
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
     </div>
   );
